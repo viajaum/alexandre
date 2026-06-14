@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mapa Locais de Votação - RS 2022</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; height: 100vh; display: flex; flex-direction: column; }
+        .header { background: linear-gradient(135deg, #1a472a 0%, #0d2818 100%); color: white; padding: 15px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); z-index: 10; }
+        .header h1 { font-size: 1.5em; margin-bottom: 5px; }
+        .header .stats { font-size: 0.85em; opacity: 0.9; }
+        .dashboard { display: flex; gap: 20px; padding: 15px 20px; background: #f5f5f5; border-bottom: 1px solid #ddd; flex-wrap: wrap; z-index: 10; }
+        .stat-card { background: white; padding: 10px 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); min-width: 140px; text-align: center; }
+        .stat-card h3 { font-size: 0.85em; color: #666; margin-bottom: 5px; }
+        .stat-card .number { font-size: 1.8em; font-weight: bold; color: #1a472a; }
+        .legend { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: center; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.85em; }
+        .legend-color { width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 2px rgba(0,0,0,0.3); }
+        .map-container { flex: 1; position: relative; }
+        #map { height: 100%; width: 100%; }
+        .controls { position: absolute; bottom: 20px; right: 20px; background: white; padding: 12px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); z-index: 1000; font-size: 0.85em; min-width: 200px; }
+        .controls select { width: 100%; padding: 6px; margin-top: 8px; border-radius: 4px; border: 1px solid #ccc; }
+        .controls label { font-weight: bold; }
+        .loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); color: white; padding: 20px 40px; border-radius: 10px; z-index: 2000; font-size: 1.2em; text-align: center; }
+        .error { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(220, 20, 60, 0.95); color: white; padding: 20px 40px; border-radius: 10px; z-index: 2000; text-align: center; max-width: 80%; }
+        .info-popup { font-size: 0.85em; max-width: 300px; }
+        .info-popup strong { color: #1a472a; }
+        .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.7em; margin-top: 5px; }
+        @media (max-width: 768px) {
+            .dashboard { padding: 10px; gap: 10px; }
+            .stat-card { min-width: 100px; padding: 8px 12px; }
+            .stat-card .number { font-size: 1.2em; }
+            .controls { bottom: 10px; right: 10px; min-width: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🗺️ Locais de Votação - Eleições 2022 RS</h1>
+        <div class="stats" id="header-stats">Carregando dados...</div>
+    </div>
+    
+    <div class="dashboard">
+        <div class="stat-card">
+            <h3>📍 Total de locais</h3>
+            <div class="number" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>🏢 Total de municípios</h3>
+            <div class="number" id="stat-municipios">0</div>
+        </div>
+        <div class="legend" id="legend-container"></div>
+    </div>
+    
+    <div class="map-container">
+        <div id="map"></div>
+        <div class="controls">
+            <label>🔍 Filtrar por tipo de coordenada:</label>
+            <select id="filter-type">
+                <option value="all">Todos os locais</option>
+            </select>
+        </div>
+    </div>
+
+    <script>
+        let map;
+        let markers = [];
+        
+        // DADOS DE EXEMPLO EMBUTIDOS (substitua pelos seus dados reais)
+        const exemploLocais = {
+            "locais_votacao": [
+                { nm_local_votacao: "Escola Estadual Protásio Alves", nm_municipio: "Porto Alegre", cd_municipio: "431490", ds_endereco: "Av. Protásio Alves, 123", nr_local_votacao: "001", coordenadas: "-30.0277,-51.2085", fonte_coordenada: "osm" },
+                { nm_local_votacao: "Colégio Militar de Porto Alegre", nm_municipio: "Porto Alegre", cd_municipio: "431490", ds_endereco: "Rua Cel. Afonso Emílio Massot, 123", nr_local_votacao: "002", coordenadas: "-30.0446,-51.2177", fonte_coordenada: "osm" },
+                { nm_local_votacao: "PUCRS - Campus Central", nm_municipio: "Porto Alegre", cd_municipio: "431490", ds_endereco: "Av. Ipiranga, 6681", nr_local_votacao: "003", coordenadas: "-30.0581,-51.1751", fonte_coordenada: "fallback_municipio" },
+                { nm_local_votacao: "Universidade de Caxias do Sul", nm_municipio: "Caxias do Sul", cd_municipio: "430510", ds_endereco: "Rua Francisco Getúlio Vargas, 1130", nr_local_votacao: "004", coordenadas: "-29.1653,-51.1794", fonte_coordenada: "osm" },
+                { nm_local_votacao: "Teatro Municipal de Caxias", nm_municipio: "Caxias do Sul", cd_municipio: "430510", ds_endereco: "Rua Dr. Montaury, 1333", nr_local_votacao: "005", coordenadas: "-29.1718,-51.1789", fonte_coordenada: "coordenada_exata" },
+                { nm_local_votacao: "UFPel - Campus Anglo", nm_municipio: "Pelotas", cd_municipio: "431440", ds_endereco: "Rua Alberto Rosa, 154", nr_local_votacao: "006", coordenadas: "-31.7623,-52.3275", fonte_coordenada: "osm" },
+                { nm_local_votacao: "Ginásio Municipal de Pelotas", nm_municipio: "Pelotas", cd_municipio: "431440", ds_endereco: "Av. Bento Gonçalves, 456", nr_local_votacao: "007", coordenadas: "-31.7700,-52.3400", fonte_coordenada: "municipio_fallback" },
+                { nm_local_votacao: "UFSM - Campus Santa Maria", nm_municipio: "Santa Maria", cd_municipio: "431690", ds_endereco: "Av. Roraima, 1000", nr_local_votacao: "008", coordenadas: "-29.7158,-53.7221", fonte_coordenada: "osm" }
+            ],
+            "metadata": { "data_processamento": "2024-01-15", "total_locais": 8 }
+        };
+        
+        const colorMap = {
+            'osm': '#2ecc71',
+            'fallback_municipio': '#e74c3c',
+            'municipio_fallback': '#f39c12',
+            'coordenada_exata': '#3498db',
+            'default': '#95a5a6'
+        };
+        
+        const typeNames = {
+            'osm': 'Coordenada exata (OSM)',
+            'fallback_municipio': 'Fallback município',
+            'municipio_fallback': 'Fallback município',
+            'coordenada_exata': 'Coordenada exata'
+        };
+        
+        function initMap() {
+            map = L.map('map').setView([-29.5, -53.0], 7);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> & CartoDB',
+                maxZoom: 19
+            }).addTo(map);
+        }
+        
+        function updateDashboard(data) {
+            const totalLocais = data.locais_votacao.length;
+            const municipios = new Set(data.locais_votacao.map(l => l.nm_municipio));
+            const typeCount = {};
+            
+            data.locais_votacao.forEach(local => {
+                const fonte = local.fonte_coordenada || 'desconhecido';
+                typeCount[fonte] = (typeCount[fonte] || 0) + 1;
+            });
+            
+            document.getElementById('stat-total').textContent = totalLocais;
+            document.getElementById('stat-municipios').textContent = municipios.size;
+            document.getElementById('header-stats').textContent = `Total: ${totalLocais} locais | ${municipios.size} municípios`;
+            
+            const legendContainer = document.getElementById('legend-container');
+            legendContainer.innerHTML = '';
+            
+            for (const [type, count] of Object.entries(typeCount)) {
+                const color = colorMap[type] || colorMap.default;
+                const displayName = typeNames[type] || type;
+                legendContainer.innerHTML += `
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: ${color};"></div>
+                        <span><strong>${displayName}</strong>: ${count}</span>
+                    </div>
+                `;
+            }
+            
+            const filterSelect = document.getElementById('filter-type');
+            filterSelect.innerHTML = '<option value="all">Todos os locais</option>';
+            for (const type of Object.keys(typeCount)) {
+                filterSelect.innerHTML += `<option value="${type}">Apenas ${typeNames[type] || type}</option>`;
+            }
+        }
+        
+        function addMarkers(locais, filterType = 'all') {
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
+            
+            locais.forEach(local => {
+                if (filterType !== 'all' && local.fonte_coordenada !== filterType) return;
+                if (!local.coordenadas) return;
+                
+                const coords = local.coordenadas.split(',').map(coord => parseFloat(coord.trim()));
+                if (coords.length !== 2 || isNaN(coords[0]) || isNaN(coords[1])) return;
+                
+                const color = colorMap[local.fonte_coordenada] || colorMap.default;
+                const displayType = typeNames[local.fonte_coordenada] || local.fonte_coordenada;
+                
+                const marker = L.circleMarker([coords[0], coords[1]], {
+                    radius: 8,
+                    fillColor: color,
+                    color: '#fff',
+                    weight: 2,
+                    fillOpacity: 0.8
+                }).addTo(map);
+                
+                marker.bindPopup(`
+                    <div class="info-popup">
+                        <strong>${local.nm_local_votacao}</strong><br>
+                        📍 ${local.nm_municipio}<br>
+                        🏢 ${local.ds_endereco}<br>
+                        <span class="badge" style="background: ${color}; color: white;">🗺️ ${displayType}</span>
+                    </div>
+                `);
+                
+                markers.push(marker);
+            });
+        }
+        
+        function loadData() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'loading';
+            loadingDiv.innerHTML = '<div>📂 Carregando dados...</div>';
+            document.body.appendChild(loadingDiv);
+            
+            setTimeout(() => {
+                document.body.removeChild(loadingDiv);
+                initMap();
+                updateDashboard(exemploLocais);
+                addMarkers(exemploLocais.locais_votacao, 'all');
+                
+                document.getElementById('filter-type').addEventListener('change', (e) => {
+                    addMarkers(exemploLocais.locais_votacao, e.target.value);
+                });
+                
+                if (markers.length > 0) {
+                    const group = L.featureGroup(markers);
+                    map.fitBounds(group.getBounds().pad(0.1));
+                }
+            }, 500);
+        }
+        
+        loadData();
+    </script>
+</body>
+</html>

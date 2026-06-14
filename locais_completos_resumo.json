@@ -1,0 +1,1029 @@
+{
+  "metadata": {
+    "ano": 2022,
+    "uf": "RS",
+    "data_processamento": "2026-04-14 08:00:31",
+    "fonte": "TSE - Votação por Seção (votacao_secao_2022_RS.csv)",
+    "geocoding": "Coordenadas exatas + Fallback municipios.json",
+    "total_locais": 7561,
+    "total_municipios": 497,
+    "total_secoes": 3803616,
+    "estatisticas": {
+      "com_coordenada_exata": 3675,
+      "fallback_municipio": 3886,
+      "municipio_nao_encontrado": 0
+    },
+    "taxa_cobertura": "100.00%"
+  },
+  "exemplos_primeiros_100_locais": [
+    {
+      "cd_municipio": 88153,
+      "nm_municipio": "RIO GRANDE",
+      "nr_local_votacao": 1392,
+      "nm_local_votacao": "ESCOLA ESTADUAL DE ENSINO MÉDIO SILVA GAMA",
+      "ds_endereco": "RUA ITAQUI, 400",
+      "latitude": -32.1778506,
+      "longitude": -52.1675101,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 84743,
+      "nm_municipio": "TRÊS ARROIOS",
+      "nr_local_votacao": 1643,
+      "nm_local_votacao": "ESCOLA MUNICIPAL DE ENSINO FUNDAMENTAL MAURÍCIO CARDOSO",
+      "ds_endereco": "RUA JOÂO ZAHNER, S/N - EM FRENTE A PREFEITURA",
+      "latitude": -27.4995057,
+      "longitude": -52.149354,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 86371,
+      "nm_municipio": "ERECHIM",
+      "nr_local_votacao": 1252,
+      "nm_local_votacao": "URI UNIVERSIDADE REGIONAL INTEGRADA DO ALTO URUGUAI E DAS MISSÕES",
+      "ds_endereco": "AVENIDADE SETE DE SETEMBRO 1621",
+      "latitude": -27.6350709,
+      "longitude": -52.2738654,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 86061,
+      "nm_municipio": "VILA FLORES",
+      "nr_local_votacao": 1066,
+      "nm_local_votacao": "SALÃO PAROQUIAL SEDE",
+      "ds_endereco": "RUA DO SEMINÁRIO, S/N",
+      "latitude": -28.8644244,
+      "longitude": -51.5506499,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88714,
+      "nm_municipio": "SÃO JERÔNIMO",
+      "nr_local_votacao": 1368,
+      "nm_local_votacao": "E.M.E.F. SALGADO FILHO",
+      "ds_endereco": "RUA MARIO SICCA, S/N",
+      "latitude": -29.9598025,
+      "longitude": -51.6559164,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 85910,
+      "nm_municipio": "CARAZINHO",
+      "nr_local_votacao": 1090,
+      "nm_local_votacao": "E. E. E. F. PAULO FRONTIN",
+      "ds_endereco": "RUA SANTA TEREZINHA N 372",
+      "latitude": -28.2803938,
+      "longitude": -52.7918481,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 86711,
+      "nm_municipio": "GAURAMA",
+      "nr_local_votacao": 1090,
+      "nm_local_votacao": "PREFEITURA MUNICIPAL DE GAURAMA",
+      "ds_endereco": "JOAO AMANDIO SPERB N 338",
+      "latitude": -27.5879319,
+      "longitude": -52.0927073,
+      "fonte_coordenada": "municipio_fallback"
+    },
+    {
+      "cd_municipio": 88374,
+      "nm_municipio": "SANTA BÁRBARA DO SUL",
+      "nr_local_votacao": 1058,
+      "nm_local_votacao": "ESC.EST.BLAU NUNES",
+      "ds_endereco": "RUA ALBERTO PASQUALINI, 156",
+      "latitude": -28.3654722,
+      "longitude": -53.2510995,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 89338,
+      "nm_municipio": "TORRES",
+      "nr_local_votacao": 1058,
+      "nm_local_votacao": "E.E.E.B. GOV. JORGE LACERDA",
+      "ds_endereco": "RUA ALMIRANTE BARROSO, 200",
+      "latitude": -29.3366787,
+      "longitude": -49.7268542,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88900,
+      "nm_municipio": "TOROPI",
+      "nr_local_votacao": 1015,
+      "nm_local_votacao": "ESC. EST. AFONSO MAURER",
+      "ds_endereco": "TOROPI - SEDE DO MUNICÍPIO",
+      "latitude": -29.478246,
+      "longitude": -54.224398,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 86401,
+      "nm_municipio": "BARRA FUNDA",
+      "nr_local_votacao": 1015,
+      "nm_local_votacao": "ESCOLA ESTADUAL DE EDUCAÇÃO BÁSICA ANTÔNIO JOÃO ZANDONÁ",
+      "ds_endereco": "R. SARANDI, 923",
+      "latitude": -27.9230048,
+      "longitude": -53.0401045,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88935,
+      "nm_municipio": "SÃO SEBASTIÃO DO CAÍ",
+      "nr_local_votacao": 1120,
+      "nm_local_votacao": "E. E. E. F. THOMÉ ANTÔNIO DE AZEVEDO",
+      "ds_endereco": "RUA NENÊ DE SOUZA, S/N.",
+      "latitude": -29.5911777,
+      "longitude": -51.3778772,
+      "fonte_coordenada": "municipio_fallback"
+    },
+    {
+      "cd_municipio": 85502,
+      "nm_municipio": "GLORINHA",
+      "nr_local_votacao": 1856,
+      "nm_local_votacao": "UNIDADE BÁSICA DE SAÚDE CÂNDIDO PEREIRA FILHO",
+      "ds_endereco": "EST. OTACILIO SOARES,925",
+      "latitude": -29.8790534,
+      "longitude": -50.7869437,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 89567,
+      "nm_municipio": "PEDRAS ALTAS",
+      "nr_local_votacao": 1015,
+      "nm_local_votacao": "ASSIS BRASIL, ESC. MUN. ENS. FUND.",
+      "ds_endereco": "CAPISTRANO DE ABREU, 89",
+      "latitude": -31.7330384,
+      "longitude": -53.5845656,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 89753,
+      "nm_municipio": "SALTO DO JACUÍ",
+      "nr_local_votacao": 1171,
+      "nm_local_votacao": "CÂMARA MUNICIPAL DE VEREADORES",
+      "ds_endereco": "RUA PIO XII, 1283",
+      "latitude": -29.0899771,
+      "longitude": -53.2111244,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1597,
+      "nm_local_votacao": "ESCOLA MUNIC. DE 1º GRAU VEREADOR ANTÔNIO GIUDICE",
+      "ds_endereco": "RUA DR CAIO BRANDÃO DE MELO S/N",
+      "latitude": -30.0324999,
+      "longitude": -51.2303767,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 87858,
+      "nm_municipio": "PASSO FUNDO",
+      "nr_local_votacao": 1066,
+      "nm_local_votacao": "INSTITUTO ESTADUAL CECY LEITE COSTA",
+      "ds_endereco": "AV. PRESIDENTE VARGAS, 1276",
+      "latitude": -28.2654037,
+      "longitude": -52.400945,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 89591,
+      "nm_municipio": "VERANÓPOLIS",
+      "nr_local_votacao": 1252,
+      "nm_local_votacao": "ESCOLA DE ENS. FUND. EVOLUÇÃO",
+      "ds_endereco": "AV. DR JOSÉ MONTAURY, 485",
+      "latitude": -28.9329872,
+      "longitude": -51.5498304,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 85898,
+      "nm_municipio": "CANOAS",
+      "nr_local_votacao": 1074,
+      "nm_local_votacao": "ESCOLA ESTADUAL DE ENSINO MÉDIO GUILHERME DE ALMEIDA",
+      "ds_endereco": "RUA CLOVIS BEVILAQUA, 963",
+      "latitude": -29.912858879101254,
+      "longitude": -51.20836424727329,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 86096,
+      "nm_municipio": "COLORADO",
+      "nr_local_votacao": 1023,
+      "nm_local_votacao": "ESCOLA E.E.M. ARMINDO EDWINO SCHWENGBER (CENTRO)",
+      "ds_endereco": "AV. BOA ESPERANCA, 264",
+      "latitude": -28.525842,
+      "longitude": -52.99282,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1104,
+      "nm_local_votacao": "SANTA RITA DE CASSIA, ESC EST ENS FUND",
+      "ds_endereco": "RUA SILVEIRO, 1640",
+      "latitude": -30.0741136,
+      "longitude": -51.2302604,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 86614,
+      "nm_municipio": "FLORES DA CUNHA",
+      "nr_local_votacao": 1350,
+      "nm_local_votacao": "CENTRO COMUNITARIO SAO JOSE",
+      "ds_endereco": "RUA JONH KENNEDY, 1002",
+      "latitude": -29.0294478,
+      "longitude": -51.1715832,
+      "fonte_coordenada": "n3_nome_local"
+    },
+    {
+      "cd_municipio": 86932,
+      "nm_municipio": "CHARQUEADAS",
+      "nr_local_votacao": 1023,
+      "nm_local_votacao": "E.E.E.M. VILA CRUZ DE MALTA",
+      "ds_endereco": "R. SALGADO FILHO, S/N",
+      "latitude": -29.9066688,
+      "longitude": -51.7636808,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 89630,
+      "nm_municipio": "VIAMÃO",
+      "nr_local_votacao": 1066,
+      "nm_local_votacao": "COLÉGIO ESTADUAL CECILIA MEIRELES",
+      "ds_endereco": "RUA ALCIDES MAIA, 390",
+      "latitude": -30.0785355,
+      "longitude": -51.0330014,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 86916,
+      "nm_municipio": "HORIZONTINA",
+      "nr_local_votacao": 1210,
+      "nm_local_votacao": "CENTRO TECNOLÓGICO FREDERICO JORGE LOGEMANN",
+      "ds_endereco": "RUA BURICÁ, 725 - FONE 3537-1614",
+      "latitude": -27.627931,
+      "longitude": -54.3090256,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88200,
+      "nm_municipio": "CAPIVARI DO SUL",
+      "nr_local_votacao": 1023,
+      "nm_local_votacao": "ESCOLA ESTADUAL DE ENSINO MÉDIO ARTHUR DA COSTA E SILVA",
+      "ds_endereco": "RUA VINTE DE SETEMBRO, 221",
+      "latitude": -30.1437605,
+      "longitude": -50.5129169,
+      "fonte_coordenada": "municipio_fallback"
+    },
+    {
+      "cd_municipio": 86096,
+      "nm_municipio": "COLORADO",
+      "nr_local_votacao": 1058,
+      "nm_local_votacao": "ESCOLA M.E.F. ESPÍRITO SANTO (VISTA ALEGRE)",
+      "ds_endereco": "AV. SANTO MARTINS PINTO, SN - LINHA VISTA ALEGRE",
+      "latitude": -28.525842,
+      "longitude": -52.99282,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 85995,
+      "nm_municipio": "CAXIAS DO SUL",
+      "nr_local_votacao": 1899,
+      "nm_local_votacao": "E.M.E.F. PROFA. LEONOR ROSA",
+      "ds_endereco": "RUA SANDRO TONIETTO, S/N",
+      "latitude": -29.2058577,
+      "longitude": -51.2371826,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 87050,
+      "nm_municipio": "IJUÍ",
+      "nr_local_votacao": 1406,
+      "nm_local_votacao": "ESCOLA E.E. FUNDAMENTAL OSVALDO ARANHA",
+      "ds_endereco": "RUA 19  DE OUTUBRO, 53  F. (55) 3332.8322",
+      "latitude": -28.3878734,
+      "longitude": -53.9201692,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 88471,
+      "nm_municipio": "SANTA ROSA",
+      "nr_local_votacao": 1473,
+      "nm_local_votacao": "ESCOLA MUNICIPAL DE ENSINO FUNDAMENTAL PAUL HARRIS",
+      "ds_endereco": "RUA PORTO ALEGRE, 126 (VILA BEATRIZ)",
+      "latitude": -27.8643546,
+      "longitude": -54.4779287,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 87858,
+      "nm_municipio": "PASSO FUNDO",
+      "nr_local_votacao": 1406,
+      "nm_local_votacao": "E. M. ENSINO FUNDAMENTAL ETELVINA ROCHA DURO",
+      "ds_endereco": "RUA SINIMBU 790",
+      "latitude": -28.2550598,
+      "longitude": -52.3966606,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88196,
+      "nm_municipio": "ROCA SALES",
+      "nr_local_votacao": 1015,
+      "nm_local_votacao": "COLÉGIO EVANGELICO ALBERTO TORRES- REGIÃO ALTA-CEAT",
+      "ds_endereco": "AV. GEN. DALTRO FILHO, 996",
+      "latitude": -29.2871512,
+      "longitude": -51.8682203,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 85995,
+      "nm_municipio": "CAXIAS DO SUL",
+      "nr_local_votacao": 1031,
+      "nm_local_votacao": "E.E.E.F. CEL. PENA DE MORAES",
+      "ds_endereco": "RUA DR AUGUSTO PESTANA,  210",
+      "latitude": -29.1713398,
+      "longitude": -51.1862234,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 87858,
+      "nm_municipio": "PASSO FUNDO",
+      "nr_local_votacao": 1104,
+      "nm_local_votacao": "E. E. JOAQUIM FAGUNDES DOS REIS",
+      "ds_endereco": "AV. BRASIL OESTE, 1241",
+      "latitude": -28.2674942,
+      "longitude": -52.4331954,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88412,
+      "nm_municipio": "SANTA MARIA",
+      "nr_local_votacao": 1457,
+      "nm_local_votacao": "COLEGIO ESTADUAL PROFESSORA EDNA MAY CARDOSO",
+      "ds_endereco": "RUA RUBINHO SANTOS, 225, COHAB FERNANDO FERRARI",
+      "latitude": -29.7101433,
+      "longitude": -53.7282531,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 88692,
+      "nm_municipio": "SÃO GABRIEL",
+      "nr_local_votacao": 1090,
+      "nm_local_votacao": "ESCOLA ESTADUAL JOAO PEDRO NUNES",
+      "ds_endereco": "AV. FRANCISCO CHAGAS, 2491",
+      "latitude": -30.3342732,
+      "longitude": -54.3301697,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 85596,
+      "nm_municipio": "CACHOEIRA DO SUL",
+      "nr_local_votacao": 1910,
+      "nm_local_votacao": "EMEF ALARICO RIBEIRO",
+      "ds_endereco": "RUA ORLANDO DA CUNHA CARLOS, S/N",
+      "latitude": -30.036875855168244,
+      "longitude": -52.86955143276356,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88455,
+      "nm_municipio": "SANT ANA DO LIVRAMENTO",
+      "nr_local_votacao": 1147,
+      "nm_local_votacao": "ESCOLA ESTADUAL GENERAL NETO",
+      "ds_endereco": "RUA SALGADO FILHO, 604",
+      "latitude": -30.8867496,
+      "longitude": -55.5357935,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 87300,
+      "nm_municipio": "NOVO TIRADENTES",
+      "nr_local_votacao": 1015,
+      "nm_local_votacao": "ESCOLA ESTADUAL JOAQUIM JOSÉ DA SILVA XAVIER",
+      "ds_endereco": "RUA LEOPOLDO TASCA, 84",
+      "latitude": -27.5628338,
+      "longitude": -53.1827183,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 87858,
+      "nm_municipio": "PASSO FUNDO",
+      "nr_local_votacao": 1198,
+      "nm_local_votacao": "E. E. ANTONINO XAVIER E OLIVEIRA",
+      "ds_endereco": "RUA DR. CANDIDO LOPES, 36",
+      "latitude": -28.2550598,
+      "longitude": -52.3966606,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 86371,
+      "nm_municipio": "ERECHIM",
+      "nr_local_votacao": 1171,
+      "nm_local_votacao": "CENTRO EDUCACIONAL SÃO JOSÉ",
+      "ds_endereco": "AVENIDA 15 DE NOVEMBRO N 237",
+      "latitude": -27.6350709,
+      "longitude": -52.2738654,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88196,
+      "nm_municipio": "ROCA SALES",
+      "nr_local_votacao": 1163,
+      "nm_local_votacao": "E. M. DE ENS. FUND. SAGRADA FAMÍLIA",
+      "ds_endereco": "LINHA JÚLIO DE CASTILHOS - BAIXA",
+      "latitude": -29.2872555,
+      "longitude": -51.8724318,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 89532,
+      "nm_municipio": "VACARIA",
+      "nr_local_votacao": 1155,
+      "nm_local_votacao": "ESCOLA MUNICIPAL NABOR MOURA DE AZEVEDO",
+      "ds_endereco": "RUA FELIPE CAMARÃO, 140",
+      "latitude": -28.4928198,
+      "longitude": -50.9331504,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88153,
+      "nm_municipio": "RIO GRANDE",
+      "nr_local_votacao": 1252,
+      "nm_local_votacao": "ESCOLA MUNICIPAL DE ENS. FUND. RUI POESTER PEIXOTO",
+      "ds_endereco": "RUA QUINTINO BOCAIUVA, 324",
+      "latitude": -32.0551688,
+      "longitude": -52.1519634,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 85995,
+      "nm_municipio": "CAXIAS DO SUL",
+      "nr_local_votacao": 1813,
+      "nm_local_votacao": "EEEM MARIA ARACI TRINDADE ROJAS",
+      "ds_endereco": "AV. MODESTO DIAS DOS SANTOS, 450",
+      "latitude": -29.1538726,
+      "longitude": -51.2067319,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 87734,
+      "nm_municipio": "OSÓRIO",
+      "nr_local_votacao": 1104,
+      "nm_local_votacao": "E E E F CONEGO PEDRO JACOBS",
+      "ds_endereco": "RUA 16 DE DEZEMBRO, 351",
+      "latitude": -29.8988882,
+      "longitude": -50.2726326,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88773,
+      "nm_municipio": "SÃO LEOPOLDO",
+      "nr_local_votacao": 1589,
+      "nm_local_votacao": "ALVARO NUNES  E. M.",
+      "ds_endereco": "RUA EDMUNDO FÉLIX NUNES, S/N",
+      "latitude": -29.7479356,
+      "longitude": -51.1647809,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 85111,
+      "nm_municipio": "ALVORADA",
+      "nr_local_votacao": 1198,
+      "nm_local_votacao": "CLEO DOS SANTOS E.M. DE E.F.",
+      "ds_endereco": "RUA LOUREIRO DA SILVA, S/N",
+      "latitude": -30.0265268,
+      "longitude": -51.0504846,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 85898,
+      "nm_municipio": "CANOAS",
+      "nr_local_votacao": 1490,
+      "nm_local_votacao": "ESC EST ENS FUND DR VICTOR HUGO LUDWIG",
+      "ds_endereco": "AV. RIO GRANDE DO SUL, 2292",
+      "latitude": -29.9020035,
+      "longitude": -51.2037198,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88510,
+      "nm_municipio": "SANTIAGO",
+      "nr_local_votacao": 1376,
+      "nm_local_votacao": "ESCOLA ESTADUAL MONSENHOR ASSIS",
+      "ds_endereco": "RUA JOAO AQUINO, 414",
+      "latitude": -29.1749879,
+      "longitude": -54.8951727,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 87858,
+      "nm_municipio": "PASSO FUNDO",
+      "nr_local_votacao": 1430,
+      "nm_local_votacao": "SALAO PAROQUIAL SAO JOSE",
+      "ds_endereco": "AV. LUIZ DE CAMOES, 279",
+      "latitude": -28.2367146,
+      "longitude": -52.369477,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 86746,
+      "nm_municipio": "GENTIL",
+      "nr_local_votacao": 1023,
+      "nm_local_votacao": "ESCOLA LUIZA QUITTÓ BUSNELLO",
+      "ds_endereco": "AV. 20 DE MARCO, 1070",
+      "latitude": -28.4332199,
+      "longitude": -52.0347063,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 88170,
+      "nm_municipio": "RIO PARDO",
+      "nr_local_votacao": 1783,
+      "nm_local_votacao": "PAVILHÃO DA COMUNIDADE - CAPOEIRINHA / JOÃO MAURA",
+      "ds_endereco": "CAPOEIRINHA / JOÃO MAURA",
+      "latitude": -29.9820554,
+      "longitude": -52.3702447,
+      "fonte_coordenada": "municipio_fallback"
+    },
+    {
+      "cd_municipio": 87610,
+      "nm_municipio": "NOVA BASSANO",
+      "nr_local_votacao": 1082,
+      "nm_local_votacao": "ESCOLA ESTADUAL PADRE COLBACHINI",
+      "ds_endereco": "RUA SILVA JARDIM, 764",
+      "latitude": -28.7558693,
+      "longitude": -51.6934937,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1759,
+      "nm_local_votacao": "CHICO MENDES - ESC. MUNICIPAL DE ENS. FUNDAMENTAL",
+      "ds_endereco": "RUA GENTIL AMANCIO CLEMENTE, S/N - CHÁCARA DA FUMAÇA",
+      "latitude": -30.0325013,
+      "longitude": -51.1125515,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88315,
+      "nm_municipio": "ROSÁRIO DO SUL",
+      "nr_local_votacao": 1244,
+      "nm_local_votacao": "ESCOLA BARAO DO RIO BRANCO",
+      "ds_endereco": "RUA VINTE DE SETEMBRO S/N",
+      "latitude": -30.2574773,
+      "longitude": -54.9335904,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 87718,
+      "nm_municipio": "NOVO HAMBURGO",
+      "nr_local_votacao": 2070,
+      "nm_local_votacao": "EMEF IRMÃO NILO",
+      "ds_endereco": "AV. TARCÍSIO ANTÔNIO BRUXEL, 254 (ESQ. R. SANTO DIAS DA SILVA)",
+      "latitude": -29.6905705,
+      "longitude": -51.1429035,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1570,
+      "nm_local_votacao": "MAURICIO SIROTSKY SOBRINHO - ESCOLA ESTADUAL",
+      "ds_endereco": "RUA PADRE CALDAS, 59",
+      "latitude": -30.0576059,
+      "longitude": -51.1932488,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 86940,
+      "nm_municipio": "MANOEL VIANA",
+      "nr_local_votacao": 1031,
+      "nm_local_votacao": "ESCOLA ESTADUAL DE ENSINO FUNDAMENTAL SALGADO FILHO",
+      "ds_endereco": "RUA ASSIS BRASIL MARTINS DE BITENCOURT, 445",
+      "latitude": -29.5904687,
+      "longitude": -55.4839238,
+      "fonte_coordenada": "n3_nome_local"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1481,
+      "nm_local_votacao": "ESCOLA ESTADUAL URUGUAI",
+      "ds_endereco": "TRAVESSA ANGUSTURA, S/N",
+      "latitude": -30.0272505,
+      "longitude": -51.1968036,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 85995,
+      "nm_municipio": "CAXIAS DO SUL",
+      "nr_local_votacao": 1791,
+      "nm_local_votacao": "EMEF PADRE ANTONIO VIEIRA",
+      "ds_endereco": "RUA JOAO BATISTA MONTANARI, 225",
+      "latitude": -29.1685045,
+      "longitude": -51.1796385,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 87912,
+      "nm_municipio": "PELOTAS",
+      "nr_local_votacao": 2470,
+      "nm_local_votacao": "FACULDADES ANHANGUERA EDUCACIONAL S/A",
+      "ds_endereco": "AV FERNANDO OSÓRIO, 2301",
+      "latitude": -31.73241009343901,
+      "longitude": -52.343940005012406,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1619,
+      "nm_local_votacao": "ANTAO DE FARIAS - ESCOLA ESTADUAL",
+      "ds_endereco": "RUA BOM JESUS, 505",
+      "latitude": -30.0439703,
+      "longitude": -51.152358,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 87718,
+      "nm_municipio": "NOVO HAMBURGO",
+      "nr_local_votacao": 1554,
+      "nm_local_votacao": "COLÉGIO ESTADUAL SENADOR ALBERTO PASQUALINI",
+      "ds_endereco": "RUA MARQUÊS DE SOUZA, 528",
+      "latitude": -29.6654913,
+      "longitude": -51.1085054,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 88498,
+      "nm_municipio": "SANTA VITÓRIA DO PALMAR",
+      "nr_local_votacao": 1120,
+      "nm_local_votacao": "ASSOCIACAO ATLETICA BANCO DO BRASIL",
+      "ds_endereco": "RUA DOS ANDRADAS 1778                  CENTRO",
+      "latitude": -33.52142402725289,
+      "longitude": -53.37339849239422,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1546,
+      "nm_local_votacao": "PROF. MARIETA DA CUNHA SILVA - ESC. EST. DE ENS. FUNDAMENTAL",
+      "ds_endereco": "RUA PAULO MADUREIRA COELHO, 165 - VILA PETROPOLIS",
+      "latitude": -30.040326521762264,
+      "longitude": -51.134782906288294,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 86851,
+      "nm_municipio": "GUAÍBA",
+      "nr_local_votacao": 1180,
+      "nm_local_votacao": "ESCOLA MUNICIPAL DE ENS. FUND. AMADEU BOLOGNESI",
+      "ds_endereco": "RUA X4, S/N",
+      "latitude": -30.1130731,
+      "longitude": -51.329442,
+      "fonte_coordenada": "municipio_fallback"
+    },
+    {
+      "cd_municipio": 88692,
+      "nm_municipio": "SÃO GABRIEL",
+      "nr_local_votacao": 1970,
+      "nm_local_votacao": "CRECHE SEVERINA TRASSANTE COLLARES- VO SEVERINA",
+      "ds_endereco": "T. LEONTINA LEMOS DOS SANTOS",
+      "latitude": -30.334214,
+      "longitude": -54.3227149,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1120,
+      "nm_local_votacao": "ESCOLA ESTADUAL BRANCA DIVA PEREIRA DE SOUZA",
+      "ds_endereco": "AV. SAO PAULO, 1020",
+      "latitude": -30.0116918,
+      "longitude": -51.2051577,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1449,
+      "nm_local_votacao": "ESC. EST. DE 1 GRAU INC. DESIDERIO TORQUATO FINAMOR",
+      "ds_endereco": "AV. BENTO GONCALVES, 7500",
+      "latitude": -30.0686389,
+      "longitude": -51.1432798,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 84816,
+      "nm_municipio": "NOVA HARTZ",
+      "nr_local_votacao": 1350,
+      "nm_local_votacao": "SOC. DE CANTO CONCÓRDIA DE NOVA HARTZ",
+      "ds_endereco": "RUA GUILHERME ALBINO MULLER, 643",
+      "latitude": -29.5824161,
+      "longitude": -50.9025443,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1023,
+      "nm_local_votacao": "ESC. MUN. DE 1 GRAU HEITOR VILLA LOBOS - CIEM",
+      "ds_endereco": "RUA SANTO DIAS DA SILVA, S/N - VILA MAPA - PARADA 4",
+      "latitude": -30.085715354886155,
+      "longitude": -51.09665292280698,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 85111,
+      "nm_municipio": "ALVORADA",
+      "nr_local_votacao": 1155,
+      "nm_local_votacao": "JOAO GOULART E.E.",
+      "ds_endereco": "RUA SAO BENEDITO, 180",
+      "latitude": -30.0230308,
+      "longitude": -51.0753458,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 88234,
+      "nm_municipio": "ROLANTE",
+      "nr_local_votacao": 1147,
+      "nm_local_votacao": "SALÃO SÃO JOSÉ",
+      "ds_endereco": "KILOMETRO 17",
+      "latitude": -29.6527945,
+      "longitude": -50.5769391,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 2020,
+      "nm_local_votacao": "ESC. MUN. DE 1 GRAU INC. SAINT HILAIRE",
+      "ds_endereco": "RUA GERVAZIO BRAGA PINHEIRO, 427 - VILA PANORAMA - PARADA 18",
+      "latitude": -30.12335593952619,
+      "longitude": -51.097384956790386,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 86851,
+      "nm_municipio": "GUAÍBA",
+      "nr_local_votacao": 1082,
+      "nm_local_votacao": "ESC. EST. DE 1 GRAU OTAVIANO MANOEL DE OLIVEIRA JUNIOR",
+      "ds_endereco": "RUA 7 DE SETEMBRO, S/N",
+      "latitude": -30.1130731,
+      "longitude": -51.329442,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 87718,
+      "nm_municipio": "NOVO HAMBURGO",
+      "nr_local_votacao": 1457,
+      "nm_local_votacao": "EMEF PRESIDENTE JOÃO GOULART",
+      "ds_endereco": "RUA FINLÂNDIA, 507",
+      "latitude": -29.6708619,
+      "longitude": -51.1483119,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 89630,
+      "nm_municipio": "VIAMÃO",
+      "nr_local_votacao": 1520,
+      "nm_local_votacao": "EMEF CRISTIANO VIEIRA DA SILVA",
+      "ds_endereco": "RS 040, KM 36 - ESTRADA DAS LOMBAS - PDA. 109",
+      "latitude": -30.0819338,
+      "longitude": -51.0261927,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 88935,
+      "nm_municipio": "SÃO SEBASTIÃO DO CAÍ",
+      "nr_local_votacao": 1228,
+      "nm_local_votacao": "E. E. E. F. JOSEFINA JACQUES NORONHA",
+      "ds_endereco": "RUA GARIBALDI, 70",
+      "latitude": -29.5761733,
+      "longitude": -51.3659601,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 87718,
+      "nm_municipio": "NOVO HAMBURGO",
+      "nr_local_votacao": 1406,
+      "nm_local_votacao": "EEEM ANTONIO AUGUSTO BORGES DE MEDEIROS(POLI RONDONIA)",
+      "ds_endereco": "RUA IPIRANGA, 430",
+      "latitude": -29.6994775,
+      "longitude": -51.1173047,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 86061,
+      "nm_municipio": "VILA FLORES",
+      "nr_local_votacao": 1058,
+      "nm_local_votacao": "COLÉGIO ESTADUAL DOSOLINA BOFF",
+      "ds_endereco": "AV. DAS FLORES, 45",
+      "latitude": -28.855643,
+      "longitude": -51.5547848,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 88692,
+      "nm_municipio": "SÃO GABRIEL",
+      "nr_local_votacao": 1139,
+      "nm_local_votacao": "ESCOLA MUNICIPAL CARLOTA VIEIRA DA CUNHA",
+      "ds_endereco": "RUA BARAO DO CAMBAY, 1294",
+      "latitude": -30.334214,
+      "longitude": -54.3227149,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 87718,
+      "nm_municipio": "NOVO HAMBURGO",
+      "nr_local_votacao": 1317,
+      "nm_local_votacao": "COLEGIO EST. ENGENHEIRO IGNACIO CHRISTIANO PLANGG (POLI CANUDOS)",
+      "ds_endereco": "RUA GUILHERME OSCAR ODY, 153",
+      "latitude": -29.6790618,
+      "longitude": -51.1032063,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 89630,
+      "nm_municipio": "VIAMÃO",
+      "nr_local_votacao": 1163,
+      "nm_local_votacao": "ESCOLA ESTADUAL DE ENSINO MÉDIO PROFESSOR TOLENTINO MAIA",
+      "ds_endereco": "RUA DOM PEDRITO, 130",
+      "latitude": -30.093146,
+      "longitude": -51.0862443,
+      "fonte_coordenada": "n1_endereco_completo"
+    },
+    {
+      "cd_municipio": 89273,
+      "nm_municipio": "TAQUARA",
+      "nr_local_votacao": 1490,
+      "nm_local_votacao": "E.M.E.F. DR. LAURO HAMP MULLER",
+      "ds_endereco": "RUA 19 DE MARÇO, 721",
+      "latitude": -29.6452036,
+      "longitude": -50.7832169,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 85898,
+      "nm_municipio": "CANOAS",
+      "nr_local_votacao": 1562,
+      "nm_local_votacao": "CARLOS DRUMMOND DE ANDRADE - E.M. E.F.",
+      "ds_endereco": "RUA 6, 400 - SETOR 5",
+      "latitude": -29.891448351224366,
+      "longitude": -51.13833509600851,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 87149,
+      "nm_municipio": "MORRO REUTER",
+      "nr_local_votacao": 1023,
+      "nm_local_votacao": "ESCOLA MUNICIPAL DE ENS. FUND. PROFESSOR FRANCISCO WEILER",
+      "ds_endereco": "BR 116 KM 210, 23780",
+      "latitude": -29.5389519,
+      "longitude": -51.0818864,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1635,
+      "nm_local_votacao": "ESCOLA ESTADUAL WILLIAM RICHARD SCHISLER",
+      "ds_endereco": "RUA VISCONDE DO HERVAL, 970",
+      "latitude": -30.0529386,
+      "longitude": -51.2190767,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 85995,
+      "nm_municipio": "CAXIAS DO SUL",
+      "nr_local_votacao": 1210,
+      "nm_local_votacao": "E. M. E. F. SAO VITOR",
+      "ds_endereco": "RUA GIOVANI MENEGOTTO, 1345",
+      "latitude": -29.1940864,
+      "longitude": -51.1636727,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1678,
+      "nm_local_votacao": "COLEGIO ESTADUAL JULIO DE CASTILHOS",
+      "ds_endereco": "AV. PIRATINI, 76",
+      "latitude": -30.0441928,
+      "longitude": -51.212464,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1830,
+      "nm_local_votacao": "ESCOLA ESTADUAL ENS FUNDAMENTAL MEDIANEIRA",
+      "ds_endereco": "RUA GENERAL GOMES CARNEIRO, 45",
+      "latitude": -30.0695052,
+      "longitude": -51.211059,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 85898,
+      "nm_municipio": "CANOAS",
+      "nr_local_votacao": 1384,
+      "nm_local_votacao": "RONDÔNIA - E.M. DE ENS. FUND.",
+      "ds_endereco": "RUA A. J. RENNER, 211",
+      "latitude": -29.9254997,
+      "longitude": -51.1466173,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1384,
+      "nm_local_votacao": "ESCOLA ESTADUAL RIO DE JANEIRO",
+      "ds_endereco": "RUA GENERAL LIMA E SILVA, 400",
+      "latitude": -30.036554,
+      "longitude": -51.2227286,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 86240,
+      "nm_municipio": "ELDORADO DO SUL",
+      "nr_local_votacao": 1678,
+      "nm_local_votacao": "E. M. E. F. CONEGO EUGENIO MEES",
+      "ds_endereco": "RUA FRANCISCA AZEVEDO DA SILVA, 319",
+      "latitude": -29.9864447,
+      "longitude": -51.3098008,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 87149,
+      "nm_municipio": "MORRO REUTER",
+      "nr_local_votacao": 1066,
+      "nm_local_votacao": "SALÃO COMUNIDADE EVANGELICA FAZENDA PADRE ETERNO",
+      "ds_endereco": "LOCALIDADE DE FAZENDA PADRE ETERNO",
+      "latitude": -29.5389519,
+      "longitude": -51.0818864,
+      "fonte_coordenada": "fallback_municipio"
+    },
+    {
+      "cd_municipio": 89370,
+      "nm_municipio": "TRÊS COROAS",
+      "nr_local_votacao": 1082,
+      "nm_local_votacao": "COLÉGIO ESTADUAL 12 DE MAIO",
+      "ds_endereco": "RUA PINDORAMA, 128    F.  51 3546-1174",
+      "latitude": -29.5155023,
+      "longitude": -50.7770635,
+      "fonte_coordenada": "municipio_fallback"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1180,
+      "nm_local_votacao": "ESCOLA DE ENSINO FUNDAMENTAL E MÉDIO JOSÉ CÉSAR MESQUITA",
+      "ds_endereco": "AV. DO FORTE, 77",
+      "latitude": -30.0114917,
+      "longitude": -51.1538766,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 85111,
+      "nm_municipio": "ALVORADA",
+      "nr_local_votacao": 1287,
+      "nm_local_votacao": "E.M.E.F. VAGUENIR MANOEL DE FRAGA",
+      "ds_endereco": "RUA JOZINO LIOTTI, 802",
+      "latitude": -30.0376808,
+      "longitude": -51.0849619,
+      "fonte_coordenada": "osm"
+    },
+    {
+      "cd_municipio": 87858,
+      "nm_municipio": "PASSO FUNDO",
+      "nr_local_votacao": 1503,
+      "nm_local_votacao": "E. M. SENADOR PASQUALINI",
+      "ds_endereco": "RUA LODOVICO DELLA MEA, 508",
+      "latitude": -28.2550598,
+      "longitude": -52.3966606,
+      "fonte_coordenada": "n4_municipio_fallback"
+    },
+    {
+      "cd_municipio": 88013,
+      "nm_municipio": "PORTO ALEGRE",
+      "nr_local_votacao": 1244,
+      "nm_local_votacao": "GONCALVES DIAS - ESCOLA ESTADUAL",
+      "ds_endereco": "CANDIOTA 145",
+      "latitude": -30.010123,
+      "longitude": -51.1744422,
+      "fonte_coordenada": "osm"
+    }
+  ],
+  "estatisticas_por_fonte": {
+    "fallback_municipio": 3886,
+    "n4_municipio_fallback": 630,
+    "n3_nome_local": 68,
+    "n2_sem_numero": 8,
+    "n1_endereco_completo": 1256,
+    "osm": 1376,
+    "municipio_fallback": 337
+  }
+}

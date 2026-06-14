@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ALEXANDRE LINDENMEYER | 2022</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; overflow: hidden; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; display: flex; flex-direction: column; height: 100vh; }
+        
+        .container { 
+            display: flex; 
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-container { 
+            flex: 1; 
+            position: relative;
+            min-height: 0;
+        }
+        
+        #map { 
+            height: 100%; 
+            width: 100%; 
+        }
+        
+        .right-panel {
+            position: absolute;
+            right: 10px;
+            top: 0;
+            bottom: 40px;
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 12px 15px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.5s ease-out;
+            flex-shrink: 0;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-logo {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+        
+        .header-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .header-text h2 {
+            font-size: 14px;
+            font-weight: bold;
+            color: black;
+            margin-bottom: 0;
+        }
+        
+        .sidebar { 
+            flex: 1;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            margin-top: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .municipios-section { 
+            flex: 4;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            min-height: 0;
+            overflow: hidden;
+        }
+        
+        .locais-section { 
+            flex: 5;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            min-height: 0;
+            overflow: hidden;
+        }
+        
+        .section-title { 
+            font-size: 12px; 
+            font-weight: bold; 
+            color: #1a472a; 
+            border-bottom: 2px solid #1a472a;
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        
+        .search-box { 
+            width: 100%; 
+            padding: 6px 8px; 
+            border: 1px solid rgba(0,0,0,0.15);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 11px;
+            background: rgba(255,255,255,0.9);
+            flex-shrink: 0;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: #1a472a;
+        }
+        
+        .scrollable-list { 
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+        
+        .municipio-item, .local-item { 
+            padding: 8px 10px;
+            margin-bottom: 2px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: rgba(255,255,255,0.5);
+        }
+        
+        .municipio-item:hover, .local-item:hover { 
+            background: rgba(232, 245, 233, 0.9);
+            transform: translateX(-2px);
+        }
+        
+        .municipio-item.selected { 
+            background: rgba(200, 230, 201, 0.95);
+            border-left: 3px solid #1a472a;
+        }
+        
+        .municipio-nome { 
+            font-weight: bold; 
+            font-size: 13px; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        
+        .municipio-votos { 
+            font-size: 11px; 
+            color: #555; 
+            margin-top: 3px; 
+            margin-left: 18px;
+        }
+        
+        .local-nome { 
+            font-size: 12px; 
+            font-weight: 500; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        
+        .local-votos { 
+            font-size: 11px; 
+            color: #666; 
+            margin-top: 3px; 
+            margin-left: 18px;
+        }
+        
+        .local-endereco { 
+            font-size: 10px; 
+            color: #888; 
+            margin-top: 2px; 
+            margin-left: 18px;
+        }
+        
+        .color-preview { 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%; 
+            display: inline-block; 
+            flex-shrink: 0;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+        }
+        
+        .warning-message { 
+            text-align: center; 
+            padding: 20px; 
+            color: #ff9800; 
+            background: rgba(255, 243, 224, 0.9);
+            border-radius: 8px;
+            font-size: 11px; 
+        }
+        
+        .filter-checkbox { 
+            margin-bottom: 8px; 
+            padding: 6px; 
+            background: rgba(248, 249, 250, 0.9);
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        
+        .filter-checkbox label { 
+            font-size: 10px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+        }
+        
+        .selected-info { 
+            font-size: 10px; 
+            color: #1a472a; 
+            background: rgba(232, 245, 233, 0.95);
+            padding: 6px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .zoom-info { 
+            position: absolute; 
+            bottom: 15px; 
+            left: 15px; 
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            color: white; 
+            padding: 4px 10px; 
+            border-radius: 20px;
+            font-size: 9px; 
+            z-index: 1000;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer { 
+            background: rgba(51, 51, 51, 0.9);
+            backdrop-filter: blur(4px);
+            color: white; 
+            text-align: center; 
+            padding: 5px; 
+            font-size: 8px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .scrollable-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .scrollable-list::-webkit-scrollbar-track {
+            background: rgba(241, 241, 241, 0.5);
+            border-radius: 4px;
+        }
+        .scrollable-list::-webkit-scrollbar-thumb {
+            background: #1a472a;
+            border-radius: 4px;
+        }
+        
+        @media (max-width: 768px) and (orientation: portrait) {
+            .right-panel { right: 5px; left: 5px; width: auto; bottom: 10px; top: auto; height: auto; max-height: 40%; }
+            .header { display: none; }
+            .sidebar { flex-direction: row; margin-top: 0; border-radius: 12px; height: 100%; }
+            .municipios-section { flex: 1; border-bottom: none; border-right: 1px solid rgba(0,0,0,0.1); padding: 6px; }
+            .locais-section { flex: 1; padding: 6px; }
+            .section-title { font-size: 9px; }
+            .municipio-nome { font-size: 10px; }
+            .municipio-votos { font-size: 8px; }
+            .local-nome { font-size: 9px; }
+            .local-votos { font-size: 8px; }
+            .local-endereco { font-size: 7px; }
+        }
+        
+        @media (max-width: 900px) and (orientation: landscape) {
+            .right-panel { right: 5px; left: auto; width: 280px; top: 5px; bottom: 5px; }
+            .header { display: none; }
+            .sidebar { flex-direction: column; margin-top: 0; border-radius: 12px; height: 100%; }
+            .municipios-section { flex: 4; border-bottom: 1px solid rgba(0,0,0,0.1); border-right: none; padding: 6px; }
+            .locais-section { flex: 5; padding: 6px; }
+            .municipio-nome { font-size: 11px; }
+            .local-nome { font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="zoom-info" id="zoomInfo">Zoom < 9: Municípios | Zoom ≥ 9: Locais</div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="header">
+                <div class="header-content">
+                    <div class="header-logo">
+                        <div style="width:90px;height:90px;background:#1a472a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;">🗳️</div>
+                    </div>
+                    <div class="header-text">
+                        <h2>Eleições 2022</h2>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="municipios-section">
+                    <div class="section-title">
+                        <span>MUNICÍPIOS</span>
+                        <span id="municipiosCount"></span>
+                    </div>
+                    <input type="text" class="search-box" id="searchInput" placeholder="🔍 Buscar..." onkeyup="filterMunicipios()">
+                    <div class="scrollable-list" id="municipiosList">Carregando...</div>
+                </div>
+                
+                <div class="locais-section">
+                    <div class="section-title">
+                        <span>LOCAIS</span>
+                        <span id="locaisCount"></span>
+                    </div>
+                    <div class="filter-checkbox">
+                        <label>
+                            <input type="checkbox" id="showOnlyFallback" onchange="filterLocais()"> 
+                            🔧 Mostrar apenas locais com Fallback
+                        </label>
+                    </div>
+                    <div id="selectedInfo" class="selected-info" style="display: none;"></div>
+                    <div class="scrollable-list" id="locaisList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">Clique nos círculos para ver informações | Zoom < 9 = Municípios | Zoom ≥ 9 = Locais</div>
+
+    <script>
+        let map;
+        let municipiosLayer;
+        let locaisLayer;
+        let currentMunicipio = null;
+        
+        // DADOS DE EXEMPLO (substitua pelos seus dados reais)
+        const exemploMunicipios = [
+            { nome: "Porto Alegre", votos: 450000, locais: 120, lat: -30.0346, lng: -51.2177 },
+            { nome: "Caxias do Sul", votos: 180000, locais: 85, lat: -29.1685, lng: -51.1794 },
+            { nome: "Pelotas", votos: 95000, locais: 62, lat: -31.7654, lng: -52.3371 },
+            { nome: "Santa Maria", votos: 88000, locais: 58, lat: -29.6842, lng: -53.8069 },
+            { nome: "Novo Hamburgo", votos: 72000, locais: 48, lat: -29.6785, lng: -51.1305 },
+            { nome: "São Leopoldo", votos: 65000, locais: 42, lat: -29.7602, lng: -51.1472 },
+            { nome: "Rio Grande", votos: 58000, locais: 38, lat: -32.0355, lng: -52.0987 },
+            { nome: "Passo Fundo", votos: 52000, locais: 35, lat: -28.2628, lng: -52.4067 },
+            { nome: "Uruguaiana", votos: 38000, locais: 28, lat: -29.7548, lng: -57.0853 },
+            { nome: "Bagé", votos: 35000, locais: 26, lat: -31.3297, lng: -54.1069 }
+        ];
+        
+        const exemploLocais = {
+            "Porto Alegre": [
+                { nome: "Escola Estadual Protásio Alves", votos: 1850, endereco: "Av. Protásio Alves, 123", lat: -30.0277, lng: -51.2085, fonte: "osm" },
+                { nome: "Colégio Militar de Porto Alegre", votos: 2100, endereco: "Rua Cel. Afonso Emílio Massot, 123", lat: -30.0446, lng: -51.2177, fonte: "osm" },
+                { nome: "PUCRS - Campus Central", votos: 3420, endereco: "Av. Ipiranga, 6681", lat: -30.0581, lng: -51.1751, fonte: "fallback" }
+            ],
+            "Caxias do Sul": [
+                { nome: "Universidade de Caxias do Sul", votos: 2350, endereco: "Rua Francisco Getúlio Vargas, 1130", lat: -29.1653, lng: -51.1794, fonte: "osm" },
+                { nome: "Teatro Municipal", votos: 1220, endereco: "Rua Dr. Montaury, 1333", lat: -29.1718, lng: -51.1789, fonte: "fallback" }
+            ],
+            "Pelotas": [
+                { nome: "UFPel - Campus Anglo", votos: 1890, endereco: "Rua Alberto Rosa, 154", lat: -31.7623, lng: -52.3275, fonte: "osm" }
+            ]
+        };
+        
+        const colorPalette = ['#e6194b', '#3cb44b', '#ffe119', '#4363d8', '#f58231', '#911eb4', '#46f0f0', '#f032e6', '#bcf60c', '#fabebe'];
+        
+        function getMunicipioColor(index) {
+            return colorPalette[index % colorPalette.length];
+        }
+        
+        function initMap() {
+            map = L.map('map').setView([-29.5, -53.0], 7);
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> & CartoDB',
+                maxZoom: 19
+            }).addTo(map);
+            
+            municipiosLayer = L.layerGroup().addTo(map);
+            locaisLayer = L.layerGroup();
+            
+            function updateLayersByZoom() {
+                const zoom = map.getZoom();
+                if (zoom >= 9) {
+                    map.removeLayer(municipiosLayer);
+                    locaisLayer.addTo(map);
+                    document.getElementById('zoomInfo').innerHTML = 'Zoom ≥ 9: TODOS os locais';
+                } else {
+                    map.removeLayer(locaisLayer);
+                    municipiosLayer.addTo(map);
+                    document.getElementById('zoomInfo').innerHTML = 'Zoom < 9: MUNICÍPIOS | Dê zoom';
+                }
+            }
+            
+            map.on('zoomend', updateLayersByZoom);
+            updateLayersByZoom();
+        }
+        
+        function renderMunicipiosMapa() {
+            municipiosLayer.clearLayers();
+            const maxVotos = Math.max(...exemploMunicipios.map(m => m.votos));
+            
+            exemploMunicipios.forEach((m, idx) => {
+                const radius = 8 + (m.votos / maxVotos) * 25;
+                const cor = getMunicipioColor(idx);
+                const latlng = [m.lat, m.lng];
+                
+                const circle = L.circleMarker(latlng, {
+                    radius: radius,
+                    fillColor: cor,
+                    color: currentMunicipio === m.nome ? '#000' : '#333',
+                    weight: currentMunicipio === m.nome ? 3 : 1.5,
+                    fillOpacity: 0.85
+                }).addTo(municipiosLayer);
+                
+                circle.on('click', () => selectMunicipio(m.nome));
+                circle.bindPopup(`<b>${m.nome}</b><br>${m.votos.toLocaleString()} votos<br>${m.locais} locais de votação`);
+            });
+        }
+        
+        function renderAllLocaisMapa() {
+            locaisLayer.clearLayers();
+            
+            for (const [municipio, locais] of Object.entries(exemploLocais)) {
+                const municipioData = exemploMunicipios.find(m => m.nome === municipio);
+                const cor = municipioData ? getMunicipioColor(exemploMunicipios.indexOf(municipioData)) : '#888';
+                
+                locais.forEach(l => {
+                    const radius = 6 + (l.votos / 3500) * 12;
+                    L.circleMarker([l.lat, l.lng], {
+                        radius: radius,
+                        fillColor: cor,
+                        color: l.fonte !== 'osm' ? '#ff5722' : '#333',
+                        weight: l.fonte !== 'osm' ? 3 : 1.5,
+                        fillOpacity: 0.8
+                    }).addTo(locaisLayer)
+                     .bindPopup(`<b>${l.nome}</b><br>${l.votos} votos<br>${l.endereco}<br>${l.fonte !== 'osm' ? '⚠️ Fallback' : '✅ Coordenada corrigida'}`);
+                });
+            }
+        }
+        
+        function renderMunicipiosList() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = searchTerm ? exemploMunicipios.filter(m => m.nome.toLowerCase().includes(searchTerm)) : exemploMunicipios;
+            
+            const html = filtered.map((m, idx) => `
+                <div class="municipio-item ${currentMunicipio === m.nome ? 'selected' : ''}" onclick="selectMunicipio('${m.nome}')">
+                    <div class="municipio-nome">
+                        <span class="color-preview" style="background: ${getMunicipioColor(idx)};"></span>
+                        ${m.nome}
+                    </div>
+                    <div class="municipio-votos">${m.votos.toLocaleString()} votos | ${m.locais} locais</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('municipiosList').innerHTML = html || '<div>Nenhum município encontrado</div>';
+            document.getElementById('municipiosCount').innerHTML = `(${filtered.length}/${exemploMunicipios.length})`;
+        }
+        
+        function renderLocaisList() {
+            if (!currentMunicipio) {
+                document.getElementById('locaisList').innerHTML = `<div class="warning-message">👆 Selecione um município<br>para ver seus locais</div>`;
+                document.getElementById('locaisCount').innerHTML = '';
+                return;
+            }
+            
+            const locais = exemploLocais[currentMunicipio] || [];
+            const showOnlyFallback = document.getElementById('showOnlyFallback')?.checked || false;
+            const filtered = showOnlyFallback ? locais.filter(l => l.fonte !== 'osm') : locais;
+            
+            const html = filtered.map(l => `
+                <div class="local-item" onclick="zoomToLocal(${l.lat}, ${l.lng})">
+                    <div class="local-nome">📍 ${l.nome} ${l.fonte !== 'osm' ? '⚠️' : '✅'}</div>
+                    <div class="local-votos">${l.votos} votos</div>
+                    <div class="local-endereco">${l.endereco}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('locaisList').innerHTML = html || '<div>Nenhum local encontrado</div>';
+            document.getElementById('locaisCount').innerHTML = `(${filtered.length}/${locais.length})`;
+        }
+        
+        function selectMunicipio(nome) {
+            currentMunicipio = nome;
+            const municipio = exemploMunicipios.find(m => m.nome === nome);
+            
+            const selectedInfo = document.getElementById('selectedInfo');
+            selectedInfo.style.display = 'block';
+            selectedInfo.innerHTML = `${nome} | ${municipio.votos.toLocaleString()} votos | ${municipio.locais} locais`;
+            
+            renderMunicipiosList();
+            renderLocaisList();
+            renderMunicipiosMapa();
+            
+            map.setView([municipio.lat, municipio.lng], 12);
+        }
+        
+        function filterMunicipios() { renderMunicipiosList(); }
+        function filterLocais() { renderLocaisList(); }
+        function zoomToLocal(lat, lng) { map.setView([lat, lng], 18); }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initMap();
+            renderMunicipiosMapa();
+            renderAllLocaisMapa();
+            renderMunicipiosList();
+            document.getElementById('locaisList').innerHTML = `<div class="warning-message">👆 Selecione um município<br>para ver seus locais</div>`;
+        });
+    </script>
+</body>
+</html>
